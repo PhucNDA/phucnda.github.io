@@ -117,8 +117,6 @@
         --accent-hover: #123f73;
         --accent-soft: #e8eff8;
         --author: #12468a;
-        --award: #8b5319;
-        --award-bg: #f7eddf;
         --grid-dot: rgba(65, 91, 119, 0.12);
         /* Independent brand identities */
         --umd-red: #245b96;
@@ -158,8 +156,6 @@
         --accent-hover: #b7d6ff;
         --accent-soft: #23364d;
         --author: #91c1ff;
-        --award: #e9b875;
-        --award-bg: #362d23;
         --grid-dot: rgba(134, 180, 237, 0.12);
         /* Brand adaptations for dark backgrounds */
         --umd-red: #86b4ed;
@@ -1142,16 +1138,29 @@
       }
 
       .award-tag {
-        gap: 5px;
-        color: var(--award);
-        background: var(--award-bg);
+        color: #fff3e4;
+        background: #a42b46;
         border: 0;
-        border-left: 3px solid var(--award);
-      }
-
-      .award-tag i {
-        font-size: 12px;
-        line-height: 1;
+        border-bottom: 2px solid #d4b16b;
+        border-radius: 0;
+        font-family: "Crimson Pro", Georgia, serif;
+        font-size: 17px;
+        font-weight: 600;
+        padding: 0 13px;
+        clip-path: polygon(
+          0 0, 100% 0,
+          calc(100% - 3px) 10%, 100% 20%,
+          calc(100% - 3px) 30%, 100% 40%,
+          calc(100% - 3px) 50%, 100% 60%,
+          calc(100% - 3px) 70%, 100% 80%,
+          calc(100% - 3px) 90%, 100% 100%,
+          0 100%,
+          3px 90%, 0 80%,
+          3px 70%, 0 60%,
+          3px 50%, 0 40%,
+          3px 30%, 0 20%,
+          3px 10%
+        );
       }
 
       .venue:hover {
@@ -2349,8 +2358,7 @@
             <div class="paper-content">
               <div class="paper-venue-row">
                 <span class="venue venue-cvpr">CVPR 2026</span>
-                <span class="award-tag"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Compute Champion
-                Award</span>
+                <span class="award-tag">Compute Champion Award</span>
               </div>
               <h3 class="paper-title">
                 <a href="https://openvo.github.io/">OpenVO: Open-World Visual Odometry with Temporal Dynamics
