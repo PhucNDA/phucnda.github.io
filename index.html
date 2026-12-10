@@ -35,9 +35,7 @@
     <!-- Load light/dark theme before rendering -->
     <script>
       (() => {
-        let theme = matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
+        let theme = "light";
         try {
           const saved = localStorage.getItem("theme");
           if (saved === "light" || saved === "dark") {
@@ -1161,6 +1159,12 @@
           3px 30%, 0 20%,
           3px 10%
         );
+      }
+
+        [data-theme="dark"] .award-tag {
+        color: #ffc3ce;
+        background: #602438;
+        border-bottom-color: #b89a60;
       }
 
       .venue:hover {
@@ -2756,9 +2760,6 @@
       (() => {
         const root = document.documentElement;
         const button = document.getElementById("theme-toggle");
-        const systemTheme = matchMedia(
-          "(prefers-color-scheme: dark)"
-        );
         function updateThemeUI() {
           const dark = root.dataset.theme === "dark";
           const label = dark
@@ -2782,17 +2783,6 @@
             localStorage.setItem("theme", nextTheme);
           } catch { }
           updateThemeUI();
-        });
-        systemTheme.addEventListener?.("change", event => {
-          let saved = null;
-          try {
-            saved = localStorage.getItem("theme");
-          } catch { }
-          if (saved !== "light" && saved !== "dark") {
-            root.dataset.theme =
-              event.matches ? "dark" : "light";
-            updateThemeUI();
-          }
         });
         updateThemeUI();
       })();
