@@ -1033,6 +1033,14 @@
         background: #ffffff;
       }
 
+      /* Non-interactive video teasers */
+
+      .research-video {
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
       /* SEGA: 2788 x 2160 */
 
       #sega .paper-media {
@@ -2108,7 +2116,12 @@
           <article class="paper" id="drivenvs">
             <figure class="paper-visual">
               <div class="paper-media">
-                <video class="research-video" muted loop playsinline controls preload="none" aria-label="DrivENVS research demo">
+                <video
+                  class="research-video"
+                  muted loop playsinline
+                  disablepictureinpicture disableremoteplayback
+                  preload="none" aria-label="DrivENVS research demo"
+                >
                   <source src="data/4dnvs-drive.mp4" type="video/mp4">
                 </video>
               </div>
@@ -2137,7 +2150,12 @@
           <article class="paper" id="mapnvs">
             <figure class="paper-visual">
               <div class="paper-media">
-                <video class="research-video" muted loop playsinline controls preload="none" aria-label="MapNVS research demo">
+                <video
+                  class="research-video"
+                  muted loop playsinline
+                  disablepictureinpicture disableremoteplayback
+                  preload="none" aria-label="MapNVS research demo"
+                >
                   <source src="data/mapnvs_teaser1.mp4" type="video/mp4">
                 </video>
               </div>
@@ -2162,7 +2180,12 @@
           <article class="paper" id="sega">
             <figure class="paper-visual">
               <div class="paper-media">
-                <video class="research-video" muted loop playsinline controls preload="none" aria-label="SEGA research demo">
+                <video
+                  class="research-video"
+                  muted loop playsinline
+                  disablepictureinpicture disableremoteplayback
+                  preload="none" aria-label="SEGA research demo"
+                >
                   <source src="data/teaser_sega1.mp4" type="video/mp4">
                 </video>
               </div>
@@ -2219,7 +2242,12 @@
           <article class="paper" id="aerovo">
             <figure class="paper-visual">
               <div class="paper-media">
-                <video class="research-video" muted loop playsinline controls preload="none" aria-label="AeroVO research demo">
+                <video
+                  class="research-video"
+                  muted loop playsinline
+                  disablepictureinpicture disableremoteplayback
+                  preload="none" aria-label="AeroVO research demo"
+                >
                   <source src="data/aero_vo.mp4" type="video/mp4">
                 </video>
               </div>
@@ -2308,7 +2336,12 @@
           <article class="paper" id="openvo">
             <figure class="paper-visual">
               <div class="paper-media">
-                <video class="research-video" muted loop playsinline controls preload="none" poster="data/openvo.png" aria-label="OpenVO research demo">
+                <video
+                  class="research-video"
+                  muted loop playsinline
+                  disablepictureinpicture disableremoteplayback
+                  preload="none" poster="data/openvo.png" aria-label="OpenVO research demo"
+                >
                   <source src="data/open_vo.mp4" type="video/mp4">
                 </video>
               </div>
@@ -2365,7 +2398,12 @@
           <article class="paper" id="any3dis">
             <figure class="paper-visual">
               <div class="paper-media">
-                <video class="research-video" muted loop playsinline controls preload="none" poster="data/any3dis.png" aria-label="Any3DIS research demo">
+                <video
+                  class="research-video"
+                  muted loop playsinline
+                  disablepictureinpicture disableremoteplayback
+                  preload="none" poster="data/any3dis.png" aria-label="Any3DIS research demo"
+                >
                   <source src="data/teaser_any3dis.mp4" type="video/mp4">
                 </video>
               </div>
@@ -2420,7 +2458,12 @@
           <article class="paper" id="oe3dis">
             <figure class="paper-visual">
               <div class="paper-media">
-                <video class="research-video" muted loop playsinline controls preload="none" poster="data/openended.png" aria-label="OE-3DIS research demo">
+                <video
+                  class="research-video"
+                  muted loop playsinline
+                  disablepictureinpicture disableremoteplayback
+                  preload="none" poster="data/openended.png" aria-label="OE-3DIS research demo"
+                >
                   <source src="data/teaser_oe3dis.mp4" type="video/mp4">
                 </video>
               </div>
@@ -2519,7 +2562,12 @@
           <article class="paper" id="open3dis">
             <figure class="paper-visual">
               <div class="paper-media">
-                <video class="research-video" muted loop playsinline controls preload="none" poster="data/open3dis.png" aria-label="Open3DIS research demo">
+                <video
+                  class="research-video"
+                  muted loop playsinline
+                  disablepictureinpicture disableremoteplayback
+                  preload="none" poster="data/open3dis.png" aria-label="Open3DIS research demo"
+                >
                   <source src="data/teaser_open3dis.mp4" type="video/mp4">
                 </video>
               </div>
@@ -2822,112 +2870,59 @@
         start();
       })();
       // 03. SMART VIDEO PLAYBACK
+      // Silent looping teasers: play only when visible; no player controls.
       (() => {
-        const videos = [
-          ...document.querySelectorAll(".research-video")
-        ];
-        const reducedMotion = matchMedia(
-          "(prefers-reduced-motion: reduce)"
-        );
-        const saveData = Boolean(
-          navigator.connection?.saveData
-        );
+        const videos = [...document.querySelectorAll(".research-video")];
+        if (!videos.length) return;
+
+        const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+        const connection = navigator.connection;
         const visibleVideos = new Set();
-        const manuallyPaused = new WeakSet();
-        const automaticPauses = new WeakSet();
+
         function canAutoplay() {
-          return (
-            !reducedMotion.matches &&
-            !saveData &&
-            !document.hidden
-          );
+          return !reducedMotion.matches && !connection?.saveData && !document.hidden;
         }
-        function playVideo(video) {
-          if (
-            !canAutoplay() ||
-            manuallyPaused.has(video) ||
-            !video.paused
-          ) {
+
+        function syncVideo(video) {
+          if (!canAutoplay() || !visibleVideos.has(video)) {
+            if (!video.paused) video.pause();
             return;
           }
+
+          if (!video.paused) return;
+
           video.muted = true;
           video.playsInline = true;
-          const result = video.play();
-          if (result?.catch) {
-            result.catch(() => {
-              // Native controls remain available.
-            });
-          }
-        }
-        function pauseVideo(video) {
-          if (!video.paused) {
-            automaticPauses.add(video);
-            video.pause();
-          }
-        }
-        videos.forEach(video => {
-          video.addEventListener("pause", () => {
-            if (automaticPauses.has(video)) {
-              automaticPauses.delete(video);
-              return;
-            }
-            if (
-              visibleVideos.has(video) &&
-              !document.hidden
-            ) {
-              manuallyPaused.add(video);
-            }
+          video.play()?.catch(() => {
+            // Autoplay may be blocked by browser or device policy.
           });
-          video.addEventListener("play", () => {
-            manuallyPaused.delete(video);
-          });
-        });
+        }
+
+        function syncAllVideos() {
+          videos.forEach(syncVideo);
+        }
+
         if ("IntersectionObserver" in window) {
-          const observer = new IntersectionObserver(
-            entries => {
-              entries.forEach(entry => {
-                const video = entry.target;
-                const visible =
-                  entry.isIntersecting &&
-                  entry.intersectionRatio >= 0.25;
-                if (visible) {
-                  visibleVideos.add(video);
-                  playVideo(video);
-                } else {
-                  visibleVideos.delete(video);
-                  pauseVideo(video);
-                }
-              });
-            },
-            {
-              threshold: [0, 0.25, 0.6]
-            }
-          );
-          videos.forEach(video => {
-            observer.observe(video);
-          });
+          const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              const video = entry.target;
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+                visibleVideos.add(video);
+              } else {
+                visibleVideos.delete(video);
+              }
+              syncVideo(video);
+            });
+          }, { threshold: [0, 0.25] });
+
+          videos.forEach(video => observer.observe(video));
         }
-        document.addEventListener(
-          "visibilitychange",
-          () => {
-            if (document.hidden) {
-              videos.forEach(pauseVideo);
-            } else {
-              visibleVideos.forEach(playVideo);
-            }
-          }
-        );
-        reducedMotion.addEventListener?.(
-          "change",
-          event => {
-            if (event.matches) {
-              videos.forEach(pauseVideo);
-            } else {
-              visibleVideos.forEach(playVideo);
-            }
-          }
-        );
+
+        document.addEventListener("visibilitychange", syncAllVideos);
+        reducedMotion.addEventListener?.("change", syncAllVideos);
+        connection?.addEventListener?.("change", syncAllVideos);
       })();
+
       // 04. ACTIVE NAVIGATION AND BACK TO TOP
       (() => {
         const links = [
