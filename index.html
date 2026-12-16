@@ -2155,6 +2155,29 @@
                 <a href="https://4dnvs-drive.github.io/"><i class="fa-solid fa-globe" aria-hidden="true"></i>
                 Project</a>
               </div>
+
+              <details class="abstract">
+                <summary>Abstract</summary>
+                <p class="abstract-text">
+                  Generative novel view synthesis (NVS) methods for dynamic scenes typically reconstruct
+                  a full 4D representation of the scene and then generate refined video outputs using a
+                  video diffusion model (VDM), conditioned on the rendered views of the 4D structure.
+                  However, conventional VDMs require extensive training, exhibit significant memory
+                  inefficiency, and remain constrained to generating short video sequences. We present
+                  <span class="brand-drivenvs">DrivENVS</span>, an efficient alternative to VDM-based
+                  enhancement that employs a few-step image-diffusion model to sequentially refine
+                  coarse rendered views into a realistic and temporally coherent video. A key
+                  architectural novelty is an efficient conditioning mechanism that involves leveraging
+                  several reference frames selected from the source video using a reconstruction-aware
+                  strategy. Incorporating relative camera pose and capture time-step information for
+                  reference frames also provides useful spatio-temporal context. Across nuScenes,
+                  Waymo, and Argoverse 2, <span class="brand-drivenvs">DrivENVS</span> outperforms
+                  baseline methods on video quality metrics in challenging NVS settings, while also
+                  providing memory-efficient inference and enabling the generation of extended video
+                  sequences.
+                  <a href="https://4dnvs-drive.github.io/">https://4dnvs-drive.github.io/</a>
+                </p>
+              </details>
             </div>
           </article>
 
@@ -2185,6 +2208,27 @@
                 We introduce MapNVS, a generative novel view synthesis framework that leverages scenario-map
                 cues to preserve scene structure in poorly observed regions.
               </p>
+              <details class="abstract">
+                <summary>Abstract</summary>
+                <p class="abstract-text">
+                  Novel view synthesis enables recorded driving data to be reused across different
+                  camera configurations. However, synthesizing challenging side views from a single
+                  front-camera video remains difficult, as large viewpoint changes leave substantial
+                  regions uncovered by geometric reprojection, requiring generative completion while
+                  preserving scene structure and temporal consistency. We introduce <strong>MapNVS</strong>,
+                  a generative novel view synthesis framework that leverages scenario-map cues to
+                  preserve scene structure in poorly observed regions; it further employs progressive
+                  history-aware training to mitigate the training–inference gap in few-step
+                  autoregressive generation. On nuScenes side-view synthesis, MapNVS achieves a
+                  12-fold reduction in spatial-temporal misalignment (in FVD) and doubles the object
+                  detection performance (Det-F1 from 0.29 to 0.58) compared with baselines, while
+                  demonstrating zero-shot cross-dataset generalization on Waymo datasets. Beyond
+                  side-view synthesis, MapNVS achieves strong lateral-shift synthesis results and
+                  supports additional viewpoints, while its editable scenario-map interface
+                  demonstrates downstream applications for counterfactual driving scenario
+                  generation and prompt-driven multi-view synthesis.
+                </p>
+              </details>
             </div>
           </article>
 
